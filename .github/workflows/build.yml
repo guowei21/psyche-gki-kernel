@@ -25,7 +25,7 @@ jobs:
           sudo apt-get install -y --no-install-recommends \
             clang-18 llvm-18 lld-18 bc bison flex libssl-dev libelf-dev \
             python3 device-tree-compiler cpio kmod rsync zstd lz4 xz-utils \
-            git patch ca-certificates
+            git patch ca-certificates zip
           /usr/lib/llvm-18/bin/clang --version | head -1
 
       - name: Prepare source (Droidspaces + KernelSU-Next + defconfig)
@@ -44,7 +44,15 @@ jobs:
           cp src/out/sm8250-xiaomi-psyche-6.18.dtb artifacts/
           tar -C src/out/modules -czf artifacts/modules.tar.gz .
           ls -lh artifacts
-          sha256sum artifacts/* > artifacts/SHA256SUMS
+
+      - name: Package AnyKernel3 zip
+        run: bash scripts/package_ak3.sh artifacts
+
+      - name: Checksums
+        run: |
+          cd artifacts
+          sha256sum $(ls | grep -v '^SHA256SUMS$') > SHA256SUMS
+          cat SHA256SUMS
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4

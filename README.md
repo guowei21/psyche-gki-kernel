@@ -62,3 +62,18 @@ The upstream README notes `Image`/`dtb`/modules **cannot be flashed directly** a
 A flashable package still needs the matching ramdisk, module layout, and device firmware.
 Also required on device: KernelSU-Next Manager APK matching the kernel (`dev` build) and
 Droidspaces 7.3.x app. Always keep a backup of the stock `boot.img` before flashing.
+
+## AnyKernel3 zip
+
+The workflow also builds `psyche-6.18.32-ksunext-droidspaces-AK3.zip`:
+
+- `anykernel.sh` — device check `psyche`, `BLOCK=auto`, `IS_SLOT_DEVICE=auto`, `dump_boot`/`write_boot`;
+  after unpacking the boot ramdisk it injects all 93 `.ko` + depmod output (`modules.dep/alias/softdep/order/builtin/load`)
+  into `$RAMDISK/lib/modules` so first-stage init loads them (AOSP init reads `/lib/modules/modules.load`)
+- `Image` — kernel (embedded DTB)
+- `modules/vendor/lib/modules/*` — also used for `do.modules=1` + `do.systemless=1`
+
+Generate locally from artifacts: `scripts/package_ak3.sh artifacts`
+
+Note: flashing the zip still requires unlocked bootloader + recovery/KernelSU flash support;
+always keep a backup of the stock `boot` image first.
