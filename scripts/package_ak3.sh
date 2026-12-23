@@ -4,6 +4,8 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 OUT="${1:-$ROOT/artifacts}"
+mkdir -p "$OUT"
+OUT="$(cd "$OUT" && pwd)"
 SRC="$ROOT/src"
 WORK="$ROOT/ak3-build"
 
@@ -58,6 +60,5 @@ cd "$WORK"
 ZIP="$ROOT/psyche-6.18.32-ksunext-droidspaces-AK3.zip"
 rm -f "$ZIP"
 zip -qr -9 "$ZIP" . -x '*.git*'
-mkdir -p "$OUT"
 cp -f "$ZIP" "$OUT/"
 ls -lh "$ZIP"
