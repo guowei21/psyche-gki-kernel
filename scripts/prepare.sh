@@ -18,18 +18,7 @@ if [ ! -d src ]; then
 fi
 cd src
 
-echo "[*] Applying Droidspaces GKI 6.12+ sysvipc kABI patch"
-patch -p1 --forward < ../patches/droidspaces-gki-6.12-sysvipc-kabi.patch
-
 patch -p1 --forward < ../patches/0002-qrtr-allow-vendor-userspace-ns.patch
-
-echo "[*] Integrating KernelSU-Next (${KSU_REF})"
-rm -rf KernelSU
-git clone --depth 1 --branch "${KSU_REF}" "${KSU_REPO}" KernelSU
-ln -sfn ../KernelSU/kernel drivers/kernelsu
-grep -q 'kernelsu' drivers/Makefile || printf '\nobj-$(CONFIG_KSU) += kernelsu/\n' >> drivers/Makefile
-grep -q 'drivers/kernelsu/Kconfig' drivers/Kconfig || \
-  sed -i 's|^endmenu$|source "drivers/kernelsu/Kconfig"\nendmenu|' drivers/Kconfig
 
 echo "[*] Enabling Droidspaces + KernelSU options in psyche/defconfig"
 while IFS= read -r opt; do
