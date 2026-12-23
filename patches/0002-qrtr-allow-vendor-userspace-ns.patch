@@ -18,18 +18,19 @@
  /**
   * struct qrtr_hdr_v1 - (I|R)PCrouter packet header version 1
   * @version: protocol version
-@@ -733,7 +737,9 @@
+@@ -733,7 +737,10 @@
  	if (!*port) {
  		rc = xa_alloc(&qrtr_ports, port, ipc, QRTR_EPH_PORT_RANGE,
  				GFP_KERNEL);
 -	} else if (*port < QRTR_MIN_EPH_SOCKET && !capable(CAP_NET_ADMIN)) {
 +	} else if (*port < QRTR_MIN_EPH_SOCKET &&
 +		   !(capable(CAP_NET_ADMIN) ||
-+		     in_egroup_p(KGIDT_INIT(QRTR_AID_VENDOR_QRTR)))) {
++		     in_egroup_p(KGIDT_INIT(QRTR_AID_VENDOR_QRTR)) ||
++		     in_egroup_p(GLOBAL_ROOT_GID))) {
  		rc = -EACCES;
  	} else if (*port == QRTR_PORT_CTRL) {
  		rc = xa_insert(&qrtr_ports, 0, ipc, GFP_KERNEL);
-@@ -1296,14 +1302,14 @@
+@@ -1296,14 +1303,14 @@
  	if (rc)
  		goto err_proto;
  
