@@ -21,6 +21,8 @@ cd src
 echo "[*] Applying Droidspaces GKI 6.12+ sysvipc kABI patch"
 patch -p1 --forward < ../patches/droidspaces-gki-6.12-sysvipc-kabi.patch
 
+patch -p1 --forward < ../patches/0002-qrtr-allow-vendor-userspace-ns.patch
+
 echo "[*] Integrating KernelSU-Next (${KSU_REF})"
 rm -rf KernelSU
 git clone --depth 1 --branch "${KSU_REF}" "${KSU_REPO}" KernelSU
